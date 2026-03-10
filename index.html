@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <h2>Form Sign In</h2>
+        <form id="formLogin">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Masukkan Username">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Masukkan Password">
+            </div>
+            <button type="submit">Sign In</button>
+        </form>
+        <p id="message"></p>
+        <img src="BG.jpg" class="bg-image">
+    </div>
+
+
+
+    <script>
+        document.getElementById('formLogin').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const message = document.getElementById('message');
+
+            if (username === '' || password === '') {
+                message.textContent = 'Username atau Password tidak boleh kosong.';
+                message.style.color = 'red';
+                return;
+            }
+
+            window.location.href = 'https://www.instagram.com/hendraprdpa/' + username;
+        });
+    </script>
+</body>
+</html>
